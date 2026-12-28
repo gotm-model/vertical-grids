@@ -9,6 +9,7 @@ cdef enum:
     NSTR = 256
 
 cdef extern void vertical_grids_c_sigma_interfaces(int nz, double ddl, double ddu, double* ga)
+cdef extern void vertical_grids_c_zoomed_sigma(int nz, double ddl, double ddu, double* d)
 cdef extern int vertical_grids_c_s_levels(int nz, int vstretching, int at, double* s)
 cdef extern int vertical_grids_c_s_stretching(int n, const double* s, double theta_s, double theta_b,
                                               int vstretching, double* c)
@@ -27,6 +28,12 @@ def sigma_interfaces(int nz, double ddl, double ddu):
     cdef cnp.ndarray[double, ndim=1, mode="c"] ga = np.empty(nz + 1)
     vertical_grids_c_sigma_interfaces(nz, ddl, ddu, &ga[0])
     return ga
+
+
+def zoomed_sigma(int nz, double ddl, double ddu):
+    cdef cnp.ndarray[double, ndim=1, mode="c"] d = np.empty(nz)
+    vertical_grids_c_zoomed_sigma(nz, ddl, ddu, &d[0])
+    return d
 
 
 def s_levels(int nz, int vstretching, int at):

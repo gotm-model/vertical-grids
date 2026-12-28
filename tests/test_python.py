@@ -83,5 +83,12 @@ def test_sigma_as_mbw():
         np.testing.assert_allclose(vertical_grids.sigma_fractions(nz, ddl, ddu), np.diff(ga), rtol=0.0, atol=1e-15)
         assert vertical_grids.sigma_interfaces(nz, ddl, ddu)[0] == 0.0
 
+
+def test_zoomed_sigma():
+    for nz in (10, 30):
+        assert (vertical_grids.zoomed_sigma(nz) == 1.0 / nz).all()   # exactly, without zooming
+    np.testing.assert_allclose(vertical_grids.zoomed_sigma(25, 1.0, 1.0), vertical_grids.sigma_fractions(25, 1.0, 1.0),
+                               rtol=0.0, atol=1e-15)
+
 # SPDX-FileCopyrightText: 2026 Bolding & Bruggeman ApS
 # SPDX-License-Identifier: EUPL-1.2

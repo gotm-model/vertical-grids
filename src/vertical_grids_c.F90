@@ -24,6 +24,18 @@ contains
       ga = sigma_interfaces(nz, ddl, ddu)
    end subroutine
 
+   subroutine vertical_grids_c_zoomed_sigma(nz, ddl, ddu, d) bind(c)
+      !! The fractions of sigma layers zoomed with `ddl`, `ddu`, exactly `1/nz` without zooming
+      !! ([[zoomed_sigma]], the background of the adaptive coordinates)
+      integer(c_int), value, intent(in) :: nz
+         !! number of layers
+      real(rk), value, intent(in)       :: ddl, ddu
+         !! zooming towards bottom and surface
+      real(rk), intent(out)             :: d(nz)
+         !! the fractions
+      d = zoomed_sigma(nz, ddl, ddu)
+   end subroutine
+
    function vertical_grids_c_s_levels(nz, vstretching, at, s) result(ierr) bind(c)
       !! The s levels of ROMS and CROCO ([[s_levels]]); `at` 0: the `nz+1` interfaces,
       !! 1: the `nz` layer centres (in `s(1:nz)`)

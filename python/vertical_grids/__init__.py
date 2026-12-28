@@ -29,7 +29,7 @@ import numpy.typing as npt
 
 from . import _vertical_grids as _backend
 
-__all__ = ["sigma_interfaces", "sigma_fractions", "s_levels", "s_stretching", "s_interfaces",
+__all__ = ["sigma_interfaces", "sigma_fractions", "zoomed_sigma", "s_levels", "s_stretching", "s_interfaces",
            "s_fractions"]
 
 _AT = {"w": 0, "r": 1}
@@ -59,6 +59,17 @@ def sigma_fractions(nz: int, ddl: float = 0.0, ddu: float = 0.0) -> np.ndarray:
     """Return the ``nz`` layer thicknesses as fractions of the water depth (bottom first) of
     :func:`sigma_interfaces`: the layers of GOTM's ``grid: method: analytical``."""
     return np.diff(sigma_interfaces(nz, ddl, ddu))
+
+
+def zoomed_sigma(nz: int, ddl: float = 0.0, ddu: float = 0.0) -> np.ndarray:
+    """Return the ``nz`` layer thicknesses as fractions of the water depth (bottom first):
+    exactly ``1/nz`` without zooming, else the differences of :func:`sigma_interfaces`. The
+    background of GOTM's adaptive coordinates; :func:`sigma_fractions` is GOTM's
+    ``analytical`` grid, whose equal layers differ from ``1/nz`` in the last bits (its
+    interfaces are sums of ``1/nz``)."""
+    if nz < 1:
+        raise ValueError(f"nz must be at least 1, not {nz}")
+    return _backend.zoomed_sigma(int(nz), float(ddl), float(ddu))
 
 
 def s_levels(nz: int, vstretching: int = 4, at: str = "w") -> np.ndarray:

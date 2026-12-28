@@ -1,0 +1,34 @@
+[build-system]
+requires = ["scikit-build-core >= 0.11", "numpy >= 2.0", "cython"]
+build-backend = "scikit_build_core.build"
+
+[project]
+name = "vertical_grids"
+version = "0.1.0"
+authors = [{name = "Bolding & Bruggeman ApS"}]
+description = "The vertical grids of a water column (zoomed sigma layers, the s-coordinates of ROMS and CROCO), as GOTM and MBW build them"
+dependencies = ["numpy >= 1.23.5"]
+license = "EUPL-1.2"
+requires-python = ">=3.10"
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Fortran",
+  "Operating System :: OS Independent"
+]
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[tool.scikit-build]
+wheel.packages = ["python/vertical_grids"]
+sdist.exclude = ["build"]
+build-dir = "build/py/{wheel_tag}"
+editable.verbose = false
+cmake.build-type = "Release"
+cmake.define.VERTICAL_GRIDS_PYTHON = "ON"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+# SPDX-FileCopyrightText: 2026 Bolding & Bruggeman ApS
+# SPDX-License-Identifier: EUPL-1.2

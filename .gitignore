@@ -1,0 +1,5 @@
+build/
+*.swp
+examples/gotm/*/*.nc
+examples/gotm/*/run.log
+__pycache__/

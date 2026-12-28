@@ -1,0 +1,31 @@
+# What vertical_grids tells the models that use it (docs/addon.md of the externals
+# repository; checked by its tools/check_addon.py).
+name: vertical_grids                     # as in externals_add(vertical_grids ...); lower case
+title: Vertical grids
+description: the vertical grids of a water column made at start-up, zoomed sigma layers and the s-coordinates of ROMS and CROCO
+kind: extension                          # a part of the model's own numerics (docs/addon.md)
+maintainer: the GOTM developers (Bolding & Bruggeman ApS)
+license: EUPL-1.2                        # SPDX expression; as in LICENSE
+repository: "https://github.com/gotm-model/vertical-grids"
+science:                                 # in GOTM: the sources go into the part Vertical coordinates
+  chapter: docs/vertical_grids.md
+  sources: [src/vertical_grids.F90]      # their doc comments (!!) follow the chapter
+status: beta                             # development, beta or stable (the default)
+figures:                                 # every figure shown, with the script that makes it
+  examples/gotm/s_coordinate/s_coordinate.png: examples/gotm/s_coordinate/s_coordinate.py
+tests:
+  label: vertical_grids                  # ctest -L vertical_grids
+models:
+  gotm:
+    cmake:
+      target: vertical_grids::vertical_grids
+      options:
+        VERTICAL_GRIDS_REAL_KIND: real64 # GOTM's kind
+    example:
+      description: >-
+        a 100 m stratified column stirred by wind and cooled at the surface for four days on
+        30 s-coordinate layers (hc 10 m, theta_s 5, theta_b 1): the mixed layer deepens to about
+        30 m through layers that are 0.3 m thin at the surface; s_coordinate.py runs it, checks
+        GOTM's layers against vertical_grids.s_fractions and draws the figure
+      setup: examples/gotm/s_coordinate
+      reference: examples/gotm/s_coordinate/reference.json

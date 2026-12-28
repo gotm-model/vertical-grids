@@ -1,0 +1,22 @@
+# The publications that describe vertical_grids: GitHub shows it as "Cite this repository".
+cff-version: 1.2.0
+message: "If you use vertical_grids, please cite this software and the s-coordinates' paper below."
+title: "vertical_grids: the vertical grids of a water column (sigma layers, the s-coordinates of ROMS and CROCO)"
+authors:
+  - name: "Bolding & Bruggeman ApS"
+license: EUPL-1.2
+repository-code: "https://github.com/gotm-model/vertical-grids"
+preferred-citation:
+  type: article
+  title: "The regional oceanic modeling system (ROMS): a split-explicit, free-surface, topography-following-coordinate oceanic model"
+  authors:
+    - family-names: "Shchepetkin"
+      given-names: "Alexander F."
+    - family-names: "McWilliams"
+      given-names: "James C."
+  journal: "Ocean Modelling"
+  volume: 9
+  start: 347
+  end: 404
+  year: 2005
+  doi: "10.1016/j.ocemod.2004.08.002"

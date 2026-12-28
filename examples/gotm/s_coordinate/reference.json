@@ -1,0 +1,9 @@
+{
+ "comment": "s_coordinate.py --update",
+ "results": {
+  "h_surface": 0.3304,
+  "h_bottom": 9.2104,
+  "sst_end": 18.4688,
+  "mixed_layer_depth_end": 29.515
+ }
+}

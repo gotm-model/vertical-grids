@@ -1,0 +1,41 @@
+# The real example of vertical_grids in GOTM: a 100 m column stirred by wind and cooled at the
+# surface, on 30 layers of the s-coordinates of ROMS and CROCO. Only what differs from GOTM's
+# defaults.
+version: 7
+title: vertical_grids example (s-coordinates)
+location:
+   name: s_coordinate
+   depth: 100.0
+time:
+   start: 2005-01-01 00:00:00
+   stop: 2005-01-05 00:00:00
+   dt: 60.0
+grid:
+   nlev: 30
+   method: s_coordinate
+   s_coordinate:
+      hc: 10.0
+      theta_s: 5.0
+      theta_b: 1.0
+temperature:
+   method: buoyancy
+   two_layer:
+      t_s: 20.0
+   NN: 1.0e-04
+salinity:
+   method: constant
+   constant_value: 35.0
+surface:
+   fluxes:
+      heat:
+         constant_value: -100.0
+      tx:
+         constant_value: 0.1
+equation_of_state:
+   method: linear_custom
+output:
+   s_coordinate:
+      time_unit: hour
+      time_step: 1
+      variables:
+      - source: /*

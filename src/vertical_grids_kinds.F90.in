@@ -1,0 +1,13 @@
+module vertical_grids_kinds
+   !! The kind of the reals of vertical_grids, set by CMake (VERTICAL_GRIDS_REAL_KIND): a model
+   !! passes its own, e.g. GOTM real64.
+   !! The kernels are bind(c), so the kind is C's: real32 is c_float, real64 c_double
+   !! (real128 has no C type).
+   use, intrinsic :: iso_c_binding, only: @VERTICAL_GRIDS_C_KIND@
+   implicit none
+   private
+   integer, parameter, public :: rk = @VERTICAL_GRIDS_C_KIND@ !! the kind of the reals
+end module vertical_grids_kinds
+
+! SPDX-FileCopyrightText: 2026 Bolding & Bruggeman ApS
+! SPDX-License-Identifier: EUPL-1.2
